@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto | Amira Román</title>
+<meta name="description" content="Proyecto de ciencia de datos de Amira Román.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ====== Paleta y tipografías (las mismas del portafolio) ====== */
+  :root {
+    --bg: #f3f6fb;
+    --bg-soft: #eaf0f8;
+    --text: #1b2430;
+    --muted: #5f6b7a;
+    --accent: #2f5f9e;
+    --on-accent: #ffffff;
+    --line: #dbe3ee;
+    --serif: "Libre Baskerville", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+    --mono: "DM Mono", ui-monospace, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f141b; --bg-soft: #161d27; --text: #eaf0f8; --muted: #9aa8ba; --accent: #8db4ea; --on-accent: #0c1626; --line: #263040; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  /* Barra superior */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; gap: 16px; }
+  .top a { text-decoration: none; font-size: .9rem; }
+  .top .back { color: var(--text); font-weight: 500; }
+  .top .back:hover { color: var(--accent); }
+  .top .count { font: 400 .78rem var(--mono); letter-spacing: .08em; color: var(--muted); }
+
+  /* Encabezado */
+  .case-head { padding: 68px 0 30px; }
+  .eyebrow { font: 500 .74rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  h1 { font: 400 clamp(1.8rem, 4vw, 2.9rem)/1.2 var(--serif); letter-spacing: -.01em; margin: 16px 0 30px; max-width: 30ch; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .facts dt { font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { font-size: .95rem; margin-top: 4px; }
+  .lead { font-size: 1.15rem; line-height: 1.75; max-width: 68ch; margin: 34px 0 22px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tools span { font: 400 .78rem var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .links a {
+    display: inline-block; text-decoration: none; font-weight: 500; font-size: .95rem;
+    background: var(--accent); color: var(--on-accent); padding: 11px 22px; border-radius: 6px; transition: opacity .2s;
+  }
+  .links a:hover { opacity: .85; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 26px 32px; margin-top: 46px; }
+  .metric b { display: block; font: 400 2.1rem/1.1 var(--serif); color: var(--accent); }
+  .metric span { display: block; font-size: .85rem; color: var(--muted); margin-top: 8px; }
+
+  /* Figuras */
+  .fig { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px 44px; align-items: start; padding: 46px 0; border-top: 1px solid var(--line); }
+  .fig.solo { grid-template-columns: 1fr; }
+  .fig figure a { display: block; border: 1px solid var(--line); background: var(--bg-soft); border-radius: 6px; overflow: hidden; }
+  .fig figure img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #fff; }
+  .fig figcaption { font: 400 .76rem var(--mono); color: var(--muted); margin-top: 10px; letter-spacing: .02em; }
+  .label { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .body-text { font-size: 1.02rem; line-height: 1.75; max-width: 60ch; white-space: pre-line; }
+
+  /* Detalles */
+  .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 38px 52px; padding: 46px 0; border-top: 1px solid var(--line); }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px 30px; margin: 4px 0 12px; }
+  .stat b { display: block; font: 400 1.7rem/1.1 var(--serif); color: var(--accent); }
+  .stat span { font-size: .8rem; color: var(--muted); }
+
+  /* Navegación entre casos */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid var(--line); padding: 34px 0 60px; }
+  .pager a { text-decoration: none; display: block; padding: 4px 0; }
+  .pager a:last-child { text-align: right; }
+  .pager small { display: block; font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .pager span { font: 400 1.05rem/1.35 var(--serif); }
+  .pager a:hover span { color: var(--accent); }
+
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 20px; }
+    .case-head { padding-top: 44px; }
+    .fig { grid-template-columns: 1fr; gap: 20px; padding: 34px 0; }
+    .pager { grid-template-columns: 1fr; }
+    .pager a:last-child { text-align: left; }
+  }
+  @media print { .top, .links, .pager { display: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#proyectos">← Portafolio</a>
+    <span class="count mono" id="counter"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="case-head">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="hTitle"></h1>
+      <dl class="facts" id="facts"></dl>
+      <p class="lead" id="hSummary"></p>
+      <div class="tools" id="tools"></div>
+      <div class="links" id="links"></div>
+      <div class="metrics" id="metrics"></div>
+    </header>
+
+    <div id="figures"></div>
+    <div class="details" id="more"></div>
+  </article>
+
+  <nav class="pager" aria-label="Otros proyectos"><a id="prev" href="#"></a><a id="next" href="#"></a></nav>
+</main>
+
+<script>
+  /* =====================================================
+     DATOS DE LOS CASOS  →  aquí cambias todo el contenido.
+     La plantilla es la misma para todos: case.html?c=brecha-digital
+     process: los 2 primeros se muestran como figuras (si tienen "img");
+              el resto, como tarjetas de detalle (con "stats" opcionales).
+     ===================================================== */
+  const CASES = {
+    "acta-nova": {
+      no: "DS-001", date: "10/10/25",
+      title: "Perfiles de países con PCA",
+      classification: "Estadística · Análisis multivariado",
+      status: "Publicado", access: "Revista Acta Nova · Universidad Católica Boliviana",
+      stamp: "PUBLICADO", formTitle: "Dossier", formSub: "Datos + Hallazgos",
+      photo: "Proyectos/Paises2.png", kind: "scatter",
+      summary: "Artículo científico publicado en octubre de 2025 en Acta Nova, revista de la Universidad Católica Boliviana, que escribí junto con V. Espinoza Romano: identifica perfiles de 170 países según variables económicas, con análisis de componentes principales (ACP).",
+      tools: ["ACP", "SPSS", "Excel", "Estadística"],
+      process: [
+        { tag: "LAS REGIONES", img: "Proyectos/Paises1.png", fig: "Países por región", text: "Los países ubicados según los dos componentes principales y coloreados por región: América, Europa, Asia, África y Oceanía.", kind: "scatter", tags: "#ACP #REGIONES" },
+        { tag: "LOS PERFILES", img: "Proyectos/Paises2.png", fig: "Perfiles de países", text: "Cuatro perfiles: mayor fertilidad, economías industriales, economías de servicios con mayor esperanza de vida y países más agrícolas.", kind: "scatter", tags: "#PERFILES" },
+        { tag: "LOS DATOS", stats: [{ v: "170", l: "países" }, { v: "8", l: "indicadores" }], text: "Agricultura y servicios en el PIB, empleo por sector y esperanza de vida, entre otros.", kind: "bars", tags: "#DATOS" },
+        { tag: "EL MÉTODO", text: "Investigación cuantitativa, descriptiva y no experimental; ACP procesado con SPSS y Excel.", kind: "lines", tags: "#ACP #SPSS" },
+        { tag: "LOS EJES", stats: [{ v: "82,2 %", l: "varianza explicada" }], text: "Componente 1: transición de la agricultura a los servicios. Componente 2: diversificación económica.", kind: "heat", tags: "#COMPONENTES" },
+        { tag: "BOLIVIA", text: "Se ubica en una etapa intermedia de transición; sus retos: industrializar y diversificar su economía.", kind: "lines", tags: "#BOLIVIA" }
+      ],
+      metrics: [],
+      links: [{ t: "Ver el artículo", href: "https://bibvirtual.ucb.edu.bo/acta-nova/index.php/a/article/view/44" }]
+    },
+    "brecha-digital": {
+      no: "DS-002", date: "22/10/26",
+      title: "Brecha digital en Bolivia: del salto al celular a la desigualdad",
+      classification: "Visualización de datos · Big Data",
+      status: "Publicado", access: "Proyecto de la materia Big Data Analytics",
+      stamp: "PUBLICADO", formTitle: "Dossier", formSub: "Mapas + Sitio",
+      photo: "Proyectos/Portada1.png", kind: "heat",
+      summary: "Sitio web interactivo para la materia de Big Data Analytics que recorre 343 municipios y territorios indígenas de Bolivia con datos de los Censos 2001, 2012 y 2024 del INE, para ver cómo el salto al celular reconfiguró la desigualdad digital.",
+      tools: ["Python", "GeoPandas", "D3.js", "Netlify"],
+      process: [
+        { tag: "EL SITIO", img: "Proyectos/Mapa1.png", fig: "Mapa 1 · el sitio web", text: "Un recorrido interactivo con mapas de los municipios y territorios indígenas de Bolivia; los gráficos se mueven con la lectura.", kind: "heat", tags: "#MAPAS #D3" },
+        { tag: "LOS DATOS", img: "Proyectos/Mapa2.png", fig: "Mapa 2 · acceso por municipio", text: "Datos de los Censos 2001, 2012 y 2024 del INE: los hogares con teléfono pasaron de 22,7 % en 2001 a 90,8 % en 2024.", kind: "scatter", tags: "#INE #CENSOS" },
+        { tag: "LA PREGUNTA", text: "¿Cómo el salto al celular ha reconfigurado la desigualdad en un país multiétnico como Bolivia y dónde debe el Estado priorizar la inversión para que nadie quede atrás?", kind: "lines", tags: "#PREGUNTA" },
+        { tag: "EL RESULTADO", text: "Un sitio publicado en la web, abierto a cualquiera, con el que se puede explorar la brecha digital municipio por municipio.", kind: "lines", tags: "#SITIO" }
+      ],
+      metrics: [{ v: "90,8 %", l: "Hogares con teléfono, 2024" }, { v: "34,5 %", l: "Hogares con computadora, 2024" }, { v: "4,5 %", l: "Hogares rurales con internet fijo" }],
+      links: [{ t: "Ver el sitio web", href: "https://brecha-digital-en-el-pais.netlify.app/" }]
+    },
+    "inmobiliario": {
+      no: "DS-003", date: "2025",
+      title: "Análisis del mercado inmobiliario en Buenos Aires",
+      classification: "Data Science · Statistical Modeling",
+      status: "Completado", access: "Optimización III · Universidad del Valle",
+      stamp: "COMPLETADO", formTitle: "Dossier", formSub: "Modelado + Simulación",
+      photo: "Proyectos/Gemini_Generated_Image_rvtmwrrvtmwrrvtm.png", kind: "scatter",
+      summary: "Proyecto de Optimización III (Universidad del Valle, 2025): exploración, modelado estadístico, Machine Learning y simulación sobre 382.991 publicaciones inmobiliarias de Buenos Aires, a partir de un dataset en línea de Kaggle.",
+      tools: ["Exploratory Data Analysis", "Statistical Modeling", "Machine Learning", "Predictive Analytics", "Bootstrap", "Monte Carlo"],
+      process: [
+        { tag: "CONTEXTO", img: "Proyectos/ARG1.jpg", fig: "Precios por ubicación, CABA", text: "Mercado inmobiliario de la Ciudad Autónoma de Buenos Aires (CABA).\nOptimización III · 2025.", kind: "scatter", tags: "#CABA" },
+        { tag: "PROBLEMA", img: "Proyectos/ARG2.png", fig: "Precio promedio por barrio", text: "Datos de gran volumen, con distribuciones asimétricas y valores extremos que afectan el modelado del precio.", kind: "bars", tags: "#PRECIOS" },
+        { tag: "OBJETIVO", text: "Identificar los factores asociados al precio y evaluar la estabilidad de las estimaciones con Bootstrap y Monte Carlo.", kind: "lines", tags: "#OBJETIVO" },
+        { tag: "DATOS", stats: [{ v: "382.991", l: "observaciones" }, { v: "12", l: "variables" }, { v: "46.551", l: "submuestra 20%" }, { v: "4", l: "modelos" }], text: "", kind: "bars", tags: "#DATOS" },
+        { tag: "RESULTADOS · R²", stats: [{ v: "0.6962", l: "OLS" }, { v: "0.8064", l: "Random Forest" }, { v: "0.7642", l: "Boosting" }, { v: "0.8064", l: "Red neuronal" }], text: "", kind: "heat", tags: "#RESULTADOS" },
+        { tag: "HALLAZGOS", text: "Mayor valor: Puerto Madero, Palermo y Belgrano.\nEvaluación no homogénea: condiciones no especificadas.", kind: "lines", tags: "#HALLAZGOS" }
+      ],
+      metrics: [],
+      links: []
+    },
+    "spotify": {
+      no: "DS-004", date: "06/12/25",
+      title: "Década de Streams: análisis y predicción del Top 50 de Spotify",
+      classification: "Business Intelligence · Machine Learning",
+      status: "Completado", access: "Business Intelligence II · Universidad del Valle",
+      stamp: "COMPLETADO", formTitle: "Dossier", formSub: "Dashboards + Predicción",
+      photo: "Proyectos/Portada4.jpg", kind: "bars",
+      summary: "Proyecto SCRUM de Business Intelligence II (Universidad del Valle, 2025): dashboards descriptivo y predictivo en Power BI y un modelo de Machine Learning sobre 5.426.053 registros de Spotify Charts.",
+      tools: ["Power BI", "DAX", "Python", "scikit-learn", "MLflow", "SCRUM"],
+      process: [
+        { tag: "CONTEXTO", img: "Proyectos/Dash1.jpg", fig: "Dashboard descriptivo", text: "Business Intelligence II · 2025.\nProyecto SCRUM en 5 sprints, de la ingesta de datos al dashboard predictivo.", kind: "bars", tags: "#SCRUM #POWERBI" },
+        { tag: "PROBLEMA", img: "Proyectos/Dashb2.jpg", fig: "Dashboard predictivo", text: "Un dataset de 892 MB con nulos, códigos de país abreviados y nombres que rompen Excel.", kind: "scatter", tags: "#DATOS" },
+        { tag: "OBJETIVO", text: "Analizar el rendimiento de las canciones más populares y predecir la probabilidad de que una canción entre al Top 50 global.", kind: "lines", tags: "#OBJETIVO" },
+        { tag: "DATOS", stats: [{ v: "5.426.053", l: "filas" }, { v: "78", l: "países" }, { v: "15", l: "columnas" }, { v: "892 MB", l: "tamaño" }], text: "", kind: "bars", tags: "#DATOS" },
+        { tag: "RESULTADOS · AUC", stats: [{ v: "0.9859", l: "KNN" }, { v: "0.9767", l: "Random Forest" }, { v: "0.9325", l: "Gradient Boosting" }, { v: "0.8754", l: "Reg. logística" }], text: "", kind: "heat", tags: "#RESULTADOS" },
+        { tag: "HALLAZGOS", text: "Modelo final: Random Forest.\nMás streams: Ed Sheeran y Estados Unidos.\nDashboard predictivo: 72 % de exactitud sobre 50 canciones.", kind: "lines", tags: "#HALLAZGOS" }
+      ],
+      metrics: [],
+      links: []
+    },
+    "web": {
+      no: "DS-005", date: "05/10/24",
+      title: "Proyectos de programación web",
+      classification: "Diseño web · Interfaces",
+      status: "Completado", access: "Proyecto final de carrera · NASA Space Apps 2024",
+      stamp: "COMPLETADO", formTitle: "Dossier", formSub: "Diseño + Hackathon",
+      photo: "Proyectos/Hogar.jpg", kind: "lines",
+      summary: "Dos páginas web en las que me encargué principalmente del diseño: Homestead, una tienda de artículos para el hogar que fue mi proyecto final de programación web, y una página web sobre exoplanetas para la hackathon NASA Space Apps Challenge 2024.",
+      tools: ["Diseño web", "Interfaces", "Hackathon"],
+      process: [
+        { tag: "HOMESTEAD", img: "Proyectos/Hogar.jpg", fig: "Homestead · página de inicio", text: "Proyecto final de programación web de mi carrera: diseño de la página web de una tienda de artículos para el hogar.", kind: "bars", tags: "#WEB #PROYECTOFINAL" },
+        { tag: "EXOPLANETAS", img: "Proyectos/Exoplanetasweb.jpg", fig: "Chronicles of Exoplanet Exploration", text: "Página web sobre exoplanetas para la hackathon NASA Space Apps Challenge 2024 (5 y 6 de octubre), donde me encargué del diseño.", kind: "scatter", tags: "#NASA #HACKATHON" },
+        { tag: "MI ROL", text: "Diseño de ambas páginas web: cómo se ven y cómo se presenta el contenido al visitante.", kind: "lines", tags: "#DISEÑO" },
+        { tag: "DOS CONTEXTOS", text: "Uno fue un trabajo de clase; el otro, un reto de hackathon abierto a participantes de todo el mundo.", kind: "lines", tags: "#CONTEXTO" }
+      ],
+      metrics: [{ v: "2", l: "Sitios web" }, { v: "1", l: "Proyecto enviado a NASA Space Apps" }],
+      links: []
+    }
+  };
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const fecha = (s) => { const m = /^(\d{2})\/(\d{2})\/(\d{2})$/.exec(s || ""); return m ? MESES[+m[2] - 1] + " 20" + m[3] : (s || ""); };
+  const statsHTML = (st) => st ? '<div class="stats">' + st.map((m) => '<div class="stat"><b>' + esc(m.v) + '</b><span>' + esc(m.l) + '</span></div>').join("") + '</div>' : "";
+
+  const keys = Object.keys(CASES);
+  const param = new URLSearchParams(location.search).get("c");
+  const key = CASES[param] ? param : keys[0];
+  const d = CASES[key], idx = keys.indexOf(key);
+
+  document.title = d.title + " | Amira Román";
+  $("counter").textContent = "Proyecto " + pad(idx + 1) + " / " + pad(keys.length);
+  $("eyebrow").textContent = "Proyecto " + pad(idx + 1) + " · " + d.classification;
+  $("hTitle").textContent = d.title;
+  $("facts").innerHTML = [["Estado", d.status], ["Contexto", d.access], ["Fecha", fecha(d.date)]]
+    .map((f) => "<div><dt>" + f[0] + "</dt><dd>" + esc(f[1]) + "</dd></div>").join("");
+  $("hSummary").textContent = d.summary;
+  $("tools").innerHTML = d.tools.map((t) => "<span>" + esc(t) + "</span>").join("");
+  $("tools").hidden = !d.tools.length;
+
+  const links = d.links || [];
+  $("links").innerHTML = links.map((l) => '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.t) + " ↗</a>").join("");
+  $("links").hidden = !links.length;
+  $("metrics").innerHTML = (d.metrics || []).map((m) => '<div class="metric"><b>' + esc(m.v) + "</b><span>" + esc(m.l) + "</span></div>").join("");
+  $("metrics").hidden = !(d.metrics || []).length;
+
+  $("figures").innerHTML = d.process.slice(0, 2).map((p, i) => {
+    const cap = "Figura " + (i + 1) + ". " + (p.fig || p.tag.charAt(0) + p.tag.slice(1).toLowerCase());
+    const text = '<div><p class="label">' + esc(p.tag) + '</p>' + statsHTML(p.stats) + (p.text ? '<p class="body-text">' + esc(p.text) + "</p>" : "") + "</div>";
+    if (!p.img) return '<section class="fig solo">' + text + "</section>";
+    return '<section class="fig"><figure><a href="' + esc(p.img) + '" target="_blank" rel="noopener" title="Abrir imagen completa"><img src="' + esc(p.img) + '" alt="' + esc(cap) + '" loading="lazy"></a><figcaption>' + esc(cap) + "</figcaption></figure>" + text + "</section>";
+  }).join("");
+
+  const more = d.process.slice(2);
+  $("more").innerHTML = more.map((p) => "<div><p class=\"label\">" + esc(p.tag) + "</p>" + statsHTML(p.stats) + (p.text ? '<p class="body-text">' + esc(p.text) + "</p>" : "") + "</div>").join("");
+  $("more").hidden = !more.length;
+
+  const pi = (idx - 1 + keys.length) % keys.length, ni = (idx + 1) % keys.length;
+  $("prev").href = "case.html?c=" + keys[pi];
+  $("prev").innerHTML = "<small>← Anterior</small><span>" + esc(CASES[keys[pi]].title) + "</span>";
+  $("next").href = "case.html?c=" + keys[ni];
+  $("next").innerHTML = "<small>Siguiente →</small><span>" + esc(CASES[keys[ni]].title) + "</span>";
+</script>
+</body>
+</html>
